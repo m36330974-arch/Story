@@ -45,11 +45,11 @@ for date in range(len(stock_dates)-1 , -1 , -1):
     if abs(diff_stocks) > 30:
         print(f"{stock_dates[date]} --> {stock_dates[date-1]}")
         print(f"Reliance Industries Saw a Difference in its Valuation by ${diff_stocks} Billion\n")
-        # with smtplib.SMTP("smtp.gmail.com", port=587) as connection:
-        #     connection.starttls()
-        #     connection.login(user=sender_email , password=password_email)
-        #     connection.sendmail(from_addr=sender_email , to_addrs=receiver_email , msg=f"Subject:Reliance Stocks Fluctuated by ${diff_stocks} billion Compared to the Previous Day \n\n"
-        #                                                                      f"{choose_article()}".encode("utf-8"))
+        with smtplib.SMTP("smtp.gmail.com", port=587) as connection:
+            connection.starttls()
+            connection.login(user=sender_email , password=password_email)
+            connection.sendmail(from_addr=sender_email , to_addrs=receiver_email , msg=f"Subject:Reliance Stocks Fluctuated by ${diff_stocks} billion Compared to the Previous Day \n\n"
+                                                                             f"{choose_article()}".encode("utf-8"))
     # print(f"The Market for Reliance Industries Closed at {closing_stock} Billon USD on {stock_dates[date]}")
 
 
